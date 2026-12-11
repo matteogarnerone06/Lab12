@@ -10,8 +10,8 @@ class Controller:
 
     def handle_grafo(self, e):
         """Callback per il pulsante 'Crea Grafo'."""
-        if getattr(self._model, "G", None) is None:
-            return
+        # if getattr(self._model, "G", None) is None:
+        #     return
 
         try:
             anno = int(self._view.txt_anno.value)
@@ -60,4 +60,22 @@ class Controller:
 
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO
+    def handle_cammino_minimo(self):
+        cammino_minimo = self._model.ricerca_minimo_cammino(float(self._view.txt_soglia.value))
+        self._view.lista_visualizzazione_3.controls.clear()
+        magazzini_arco = []
+        self._view.lista_visualizzazione_3.controls.append(ft.Text(f"Cammino minimo:"))
+        for elemento in cammino_minimo:
+            magazzini_arco.append(self._model._lista_magazzini[elemento])
+            if len(magazzini_arco) == 2:
+                try:
+                    peso = self._model.G[magazzini_arco[0].id][magazzini_arco[1].id]["weight"]
+                except KeyError:
+                    peso = self._model.G[magazzini_arco[1].id][magazzini_arco[0].id]["weight"]
+
+                self._view.lista_visualizzazione_3.controls.append(ft.Text(f"{magazzini_arco[0]}    ->  {magazzini_arco[1]} [{peso}]"))
+                magazzini_arco = [self._model._lista_magazzini[elemento]]
+                self._view.page.update()
+
+
 
